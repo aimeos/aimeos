@@ -162,7 +162,7 @@ To install the Aimeos shop application, you need [composer 2.2+](https://getcomp
 On the CLI, execute this command for a complete installation including a working setup:
 
 ```
-wget https://getcomposer.org/download/latest-stable/composer.phar -O composer
+wget --compression=auto https://getcomposer.org/download/latest-stable/composer.phar -O composer
 php composer create-project aimeos/aimeos myshop
 ```
 
