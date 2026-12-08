@@ -15,10 +15,15 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create( Request $request ): View
     {
-        session()->put('url.intended', url()->previous());
-        return view('auth.login');
+        $previous = url()->previous();
+
+        if( !$request->session()->has( 'url.intended' ) && parse_url( $previous, PHP_URL_HOST ) === $request->getHost() ) {
+            $request->session()->put( 'url.intended', $previous );
+        }
+
+        return view( 'auth.login' );
     }
 
     /**
