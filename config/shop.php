@@ -2,7 +2,7 @@
 
 $multishop = $multiroute = [];
 $prefix = env( 'SHOP_MULTILOCALE' ) ? '{locale}/' : '';
-$mcpauth = env( 'SHOP_MCP_AUTH' ) === 'passport' ? ['auth:mcp', 'Laravel\Passport\Http\Middleware\CheckToken:mcp:use'] : ['auth:sanctum'];
+$mcpauth = env( 'SHOP_MCP_AUTH' ) === 'passport' ? ['auth:mcp', 'Laravel\Passport\Http\Middleware\CheckToken:mcp:use', 'verified'] : ['auth:sanctum', 'verified'];
 
 if( env( 'SHOP_MULTISHOP' ) ) {
 	$multishop = ['routes' => [

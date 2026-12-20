@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
@@ -12,7 +13,7 @@ use Laravel\Passport\HasApiTokens;
  * Separate from User because the Sanctum and Passport HasApiTokens traits
  * can't be used in the same class hierarchy.
  */
-class OAuthUser extends Authenticatable implements OAuthenticatable
+class OAuthUser extends Authenticatable implements OAuthenticatable, MustVerifyEmail
 {
     use HasApiTokens;
 

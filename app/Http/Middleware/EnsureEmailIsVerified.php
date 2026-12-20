@@ -33,7 +33,7 @@ class EnsureEmailIsVerified
                 $params['site'] = $request->route( 'site', $request->input( 'site', config( 'shop.mshop.locale.site', 'default' ) ) );
             }
 
-            return $request->expectsJson()
+            return $request->expectsJson() || ! $request->hasSession()
                 ? abort(403, 'Your email address is not verified.')
                 : Redirect::guest(airoute($redirectToRoute ?: 'verification.notice', $params));
         }
