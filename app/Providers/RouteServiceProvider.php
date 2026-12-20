@@ -70,5 +70,46 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
+
+        RateLimiter::for('auth', function (Request $request) {
+            if ($request->isMethodSafe()) {
+                return Limit::none();
+            }
+
+            $key = $request->route()?->uri() . '|';
+
+            if ($id = $request->user()?->id) {
+                return Limit::perMinute(6)->by($key . $id);
+            }
+
+            // IPv6 clients usually own a /64 network and often a /56 or /48 too
+            if ($network = $this->network($request, 64)) {
+                return [
+                    Limit::perMinute(6)->by($key . $network),
+                    Limit::perMinute(30)->by($key . $this->network($request, 48)),
+                ];
+            }
+
+            return Limit::perMinute(6)->by($key . $request->ip());
+        });
+    }
+
+    /**
+     * Returns the IPv6 network of the client
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int $bits Prefix length, must be a multiple of 8
+     * @return string|null IPv6 network or NULL for IPv4 clients
+     */
+    protected function network(Request $request, int $bits) : ?string
+    {
+        $bin = @inet_pton((string) $request->ip());
+
+        // IPv4-mapped addresses (::ffff:1.2.3.4) are IPv4 clients
+        if ($bin === false || strlen($bin) !== 16 || str_starts_with($bin, str_repeat("\0", 10) . "\xff\xff")) {
+            return null;
+        }
+
+        return inet_ntop(str_pad(substr($bin, 0, $bits / 8), 16, "\0")) . '/' . $bits;
     }
 }
