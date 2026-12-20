@@ -42,4 +42,18 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /**
+     * Revokes all Sanctum and Passport API tokens of the user
+     */
+    public function revokeTokens(): void
+    {
+        $this->tokens()->delete();
+
+        if (class_exists(\Laravel\Passport\Passport::class) && config('app.shop_mcp_auth') === 'passport') {
+            // OAuthUser::tokens() skips clients without provider, e.g. registered by MCP clients
+            \Laravel\Passport\Passport::refreshToken()->whereHas('accessToken', fn ($query) => $query->where('user_id', $this->getKey()))->delete();
+            \Laravel\Passport\Passport::token()->where('user_id', $this->getKey())->delete();
+        }
+    }
 }
