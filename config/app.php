@@ -148,7 +148,9 @@ return [
     | Comma separated list of IP addresses or CIDR ranges of the load balancers
     | or reverse proxies in front of the application. Only these are allowed to
     | set X-Forwarded-* headers. Use "*" only if the application isn't directly
-    | reachable from the internet.
+    | reachable from the internet. If the proxies aren't listed, all requests
+    | seem to come from the proxy IP and share the same rate limits, so one
+    | client can block e.g. the login for everyone.
     |
     | Additional host names (besides the one from APP_URL and its subdomains)
     | the application is reachable by, e.g. custom domains of shops.
