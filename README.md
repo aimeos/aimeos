@@ -215,6 +215,9 @@ To create a token for an existing account, use:
 php artisan tinker --execute 'echo App\Models\User::where("email", "me@example.com")->firstOrFail()->createToken("mcp")->plainTextToken;'
 ```
 
+Tokens don't expire but are revoked when users change their password in their profile or
+reset it, so you have to create a new one afterwards.
+
 Pass the token in the `Authorization: Bearer <token>` header from your MCP client, e.g.
 for Claude Code:
 
