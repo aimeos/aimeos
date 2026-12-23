@@ -325,3 +325,7 @@ is available for free.
 * [Issue tracker](https://github.com/aimeos/aimeos/issues)
 * [Composer packages](https://packagist.org/packages/aimeos/aimeos)
 * [Source code](https://github.com/aimeos/aimeos)
+
+## Special thanks
+
+* [Pratham Parmar](https://github.com/Py-r0x) (security research)
